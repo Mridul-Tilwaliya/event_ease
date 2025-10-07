@@ -1,0 +1,13 @@
+{
+  "info": {"name": "EventEase API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {"name": "Register", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": {"raw": "http://localhost:8000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","auth","register"]}, "body": {"mode": "raw", "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Pass123!\"\n}"}}},
+    {"name": "Login", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/x-www-form-urlencoded"}], "url": {"raw": "http://localhost:8000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","auth","login"]}, "body": {"mode": "urlencoded", "urlencoded": [{"key": "username", "value": "user@example.com"}, {"key": "password", "value": "Pass123!"}]}}},
+    {"name": "List Events", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "http://localhost:8000/api/events/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","events","/"]}}},
+    {"name": "Create Event (Admin)", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "url": {"raw": "http://localhost:8000/api/events/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","events","/"]}, "body": {"mode": "raw", "raw": "{\n  \"title\": \"Tech Conference\",\n  \"description\": \"Annual tech conf\",\n  \"date\": \"2025-09-24\",\n  \"location\": \"Bangalore\",\n  \"capacity\": 100\n}"}}},
+    {"name": "Book Event", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}], "url": {"raw": "http://localhost:8000/api/bookings/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","bookings","/"]}, "body": {"mode": "raw", "raw": "{\n  \"event_id\": 1\n}"}}},
+    {"name": "My Bookings", "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": {"raw": "http://localhost:8000/api/bookings/", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api","bookings","/"]}}}
+  ]
+}
+
+
